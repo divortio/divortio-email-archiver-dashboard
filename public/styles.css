@@ -1,0 +1,101 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+header {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.metric-card {
+    text-align: center;
+}
+
+.metric-card h2 {
+    font-size: 1rem;
+    color: #6b7280;
+    margin: 0 0 0.5rem;
+    font-weight: 500;
+}
+
+.metric-card p {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: #1d4ed8;
+}
+
+.metric-card small {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.chart-container {
+    height: 400px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.activity-log table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.activity-log th, .activity-log td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.activity-log th {
+    font-size: 0.875rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.activity-log td {
+    font-size: 0.9rem;
+}
+
+code {
+    background-color: #eef2ff;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #4338ca;
+}

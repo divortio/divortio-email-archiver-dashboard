@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Archiver Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Email Archiver Dashboard</h1>
+</header>
+<main>
+    <section class="metrics">
+        <div class="metric-card">
+            <h2>Queue Status</h2>
+            <p><span id="queue-count">--</span></p>
+            <small>Messages Pending</small>
+        </div>
+        <div class="metric-card">
+            <h2>Avg. Processing Time</h2>
+            <p><span id="avg-latency">--</span>s</p>
+            <small>Last 24 Hours</small>
+        </div>
+        <div class="metric-card">
+            <h2>Emails Processed</h2>
+            <p><span id="total-processed">--</span></p>
+            <small>Last 24 Hours</small>
+        </div>
+    </section>
+
+    <section class="chart-container">
+        <h2>Processing Throughput (Last 24 Hours)</h2>
+        <canvas id="throughput-chart"></canvas>
+    </section>
+
+    <div class="grid-container">
+        <section class="activity-log">
+            <h2>Top Senders (All Time)</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Sender</th>
+                    <th>Email Count</th>
+                </tr>
+                </thead>
+                <tbody id="sender-stats-body">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="activity-log">
+            <h2>Attachment Stats (All Time)</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>File Type</th>
+                    <th>Total Count</th>
+                    <th>Total Size</th>
+                </tr>
+                </thead>
+                <tbody id="attachment-stats-body">
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <section class="activity-log">
+        <h2>Recent Activity</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Received (ET)</th>
+                <th>From</th>
+                <th>Subject</th>
+                <th>Tags</th>
+            </tr>
+            </thead>
+            <tbody id="recent-activity-body">
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+    // This script runs on the client-side after the page is rendered.
+    document.addEventListener('DOMContentLoaded', () => {
+        // The worker injects the chart data into this global variable.
+        if (window.chartData && window.chartData.labels.length > 0) {
+            const ctx = document.getElementById('throughput-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: window.chartData.labels,
+                    datasets: [{
+                        label: 'Emails Processed',
+                        data: window.chartData.data,
+                        backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {beginAtZero: true, ticks: {stepSize: 1}}
+                    },
+                    maintainAspectRatio: false
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

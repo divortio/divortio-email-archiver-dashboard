@@ -1,0 +1,6 @@
+{
+  "description": "Credentials for the dashboard's Basic Auth.",
+  "users": {
+    "admin": "cosmic.ray.burst.detected"
+  }
+}

@@ -1,0 +1,48 @@
+name = "email-archiver-dashboard"
+main = "src/index.mjs"
+compatibility_date = "2025-08-21"
+
+minify = true
+workers_dev = false
+preview_urls = false
+
+[placement]
+mode = "smart"
+
+[observability]
+enabled = true
+head_sampling = 1.0
+
+# This binding serves your static frontend from the 'public' directory.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[routes]]
+pattern = "email-archiver.stats.divort.io"
+custom_domain = true
+
+
+# Binding to the email-archiver's D1 database to READ metrics.
+[[d1_databases]]
+binding = "EMAIL_DB"
+database_name = "email-db"
+database_id = "<your-email-db-id>"
+
+# Binding to the email-archiver's queue to READ its status.
+[[queues]]
+binding = "EMAIL_QUEUE"
+queue_name = "email-processing-queue"
+
+[vars]
+# --- Authentication Configuration ---
+# Set AUTH_MODE to "basic" to enable Basic Auth, or "none" to disable it (e.g., when using Cloudflare Access).
+AUTH_MODE = "none"
+BASIC_AUTH_USER = "admin"
+BASIC_AUTH_PASS = "changeme"
+
+# --- Caching Configuration ---
+# The cache duration in seconds for Cloudflare's edge cache.
+EDGE_CACHE_TTL_SECONDS = 60
+# The cache duration in seconds for the user's browser cache.
+BROWSER_CACHE_TTL_SECONDS = 30
